@@ -56,11 +56,15 @@ class BigramLM:
         return word if word == EOS or word in self.vocabulary else UNK
 
     def bigram_probability(self, previous: str, word: str) -> float:
-        previous = self._context(previous)
-        word = self._target(word)
+        # 1. Нормализация входных токенов
+        previous = self._context(previous)    # контекст: <s> остаётся, незнакомое → <unk>
+        word = self._target(word)    # цель: </s> и слова словаря остаются, остальное → <unk>
         vocab_size = len(self.vocabulary)  # предсказываются слова, <unk> и </s>, но не <s>
-        numerator = # напишите ваш код здесь
-        denominator = # напишите ваш код здесь
+        ############## Мой код ##############
+        # 2. Формула add-k сглаживания
+        numerator = self.bigram_counts[(previous, word)] + self.k
+        denominator = self.context_counts[previous] + self.k * vocab_size
+        ############## Конец блока "Мой код" ##############
         return numerator / denominator
 
     def sentence_logprob(self, sentence: str) -> float:

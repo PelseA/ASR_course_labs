@@ -31,6 +31,11 @@ pip install -r lab_01_ru/requirements.txt
 python lab_01_ru/scripts/make_lab_audio.py --out-dir lab_01_ru/data/wav
 ```
 
+Для windows не пишем "source", название папки не bin, а Scripts добавляем ".bat", слеши в дургую сторону
+```
+.venv-asr-lab01\Scripts\activate.bat
+```
+
 Затем запустите полный скрипт анализа:
 
 ```bash

@@ -38,12 +38,18 @@ def viterbi_align(
 
     for t in range(1, frame_count):
         for state in range(start_state, final_state + 1):
+            ############## Мой код ##############
             # При равенстве min() выбирает первый вариант: остаться в состоянии.
-            choices = # напишите ваш код здесь
-            previous_state, previous_cost = # напишите ваш код здесь
+            # 1) варианты предшественников: остаться или перейти назад на 1
+            choices = [(state, dp[t-1][state])] if state == start_state \
+                      else [(state, dp[t-1][state]), (state-1, dp[t-1][state-1])]
+            # 2) выбрать минимум (при равенстве - остаться в состоянии)
+            previous_state, previous_cost = min(choices, key=lambda c: c[1])
+            # 3) накопить стоимость и записать обратный указатель
             if math.isfinite(previous_cost):
-                dp[t][state] = # напишите ваш код здесь
-                back[t][state] = # напишите ваш код здесь
+                dp[t][state] = previous_cost + float(costs[t][state])
+                back[t][state] = previous_state
+            ############## Конец блока "Мой код" ##############
 
     total_cost = dp[-1][final_state]
     if not math.isfinite(total_cost):
