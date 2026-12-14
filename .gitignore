@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.zip
+.venv*/
+lab_01_ru/data/wav/
+lab_02_ru/outputs/
