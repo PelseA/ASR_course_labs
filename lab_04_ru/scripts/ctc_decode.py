@@ -4,7 +4,8 @@ from scripts.ctc_core import BLANK, collapse_path, validate
 
 def greedy_path(emissions, alphabet):
     # напишите ваш код здесь
-    raise NotImplementedError('STUDENT: complete greedy')
+    return [max(alphabet, key=lambda symbol: row[symbol]) for row in emissions]
+    #raise NotImplementedError('STUDENT: complete greedy')
 
 
 def greedy_decode(emissions, alphabet, blank=BLANK):
@@ -15,7 +16,13 @@ def greedy_decode(emissions, alphabet, blank=BLANK):
 
 def prefix_transitions(prefix, p_blank, p_nonblank, symbol, probability):
     # напишите ваш код здесь
-    raise NotImplementedError('STUDENT: complete prefix')
+    if prefix.endswith(symbol):
+        return [
+            (prefix, p_nonblank * probability),
+            (prefix + symbol, p_blank * probability),
+        ]
+    return [(prefix + symbol, (p_blank + p_nonblank) * probability)]
+    #raise NotImplementedError('STUDENT: complete prefix')
 
 
 def prefix_beam_decode(emissions, alphabet, beam_width, blank=BLANK):
